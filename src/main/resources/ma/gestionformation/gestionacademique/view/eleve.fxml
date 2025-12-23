@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.gestionformation.gestionacademique.controller.EleveController">
+    <SplitPane dividerPositions="0.48" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <TableView fx:id="tableEleves">
+            <columns>
+                <TableColumn fx:id="colMatricule" text="Matricule" prefWidth="130.0" />
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="140.0" />
+                <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="140.0" />
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="220.0" />
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="110.0" />
+                <TableColumn fx:id="colFiliere" text="Filière" prefWidth="180.0" />
+            </columns>
+        </TableView>
+
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="12.0" prefWidth="500.0">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+
+                <Label text="Matricule :" />
+                <TextField fx:id="tfMatricule" prefWidth="380.0" />
+
+                <Label text="Nom :" />
+                <TextField fx:id="tfNom" prefWidth="380.0" />
+
+                <Label text="Prénom :" />
+                <TextField fx:id="tfPrenom" prefWidth="380.0" />
+
+                <Label text="Email :" />
+                <TextField fx:id="tfEmail" prefWidth="380.0" />
+
+                <Label text="Filière :" />
+                <ComboBox fx:id="cbFiliere" prefWidth="380.0" />
+
+                <Label text="Statut :" />
+                <ComboBox fx:id="cbStatut" prefWidth="380.0" />
+
+                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                    <Button text="Ajouter Élève" onAction="#ajouterEleve" prefWidth="110.0" />
+                    <Button text="Modifier" onAction="#modifierEleve" prefWidth="110.0" />
+                    <Button text="Supprimer" onAction="#supprimerEleve" prefWidth="110.0" />
+                </HBox>
+
+                <Separator />
+
+                <Label text="Cours disponibles :" />
+                <ComboBox fx:id="comboCoursDisponibles" prefWidth="380.0" />
+                <Button fx:id="btnInscrireCours" text="Inscrire" onAction="#inscrireCours" prefWidth="380.0" />
+
+                <Label text="Cours inscrits :" />
+                <ListView fx:id="listViewCoursInscrits" prefHeight="280.0" prefWidth="380.0" VBox.vgrow="ALWAYS"/>
+                <Button fx:id="btnDesinscrireCours" text="Désinscrire" onAction="#desinscrireCours" prefWidth="380.0" />
+
+                <Separator />
+
+                <Label text="Dossier Administratif" style="-fx-font-weight: bold;" />
+                <Label fx:id="lblStatutDossier" text="Statut : Aucun dossier" />
+
+                <Label text="Numéro Inscription :" />
+                <TextField fx:id="tfNumeroInscription" prefWidth="380.0" />
+
+                <Label text="Date Création :" />
+                <DatePicker fx:id="dpDateCreation" prefWidth="380.0" />
+
+                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                    <Button fx:id="btnCreerDossier" text="Créer Dossier" onAction="#creerDossier" prefWidth="120.0" />
+                    <Button fx:id="btnModifierDossier" text="Modifier" onAction="#modifierDossier" prefWidth="120.0" />
+                    <Button fx:id="btnSupprimerDossier" text="Supprimer" onAction="#supprimerDossier" prefWidth="120.0" />
+                </HBox>
+
+                <VBox prefHeight="20.0" /> <!-- Espace en bas -->
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+</AnchorPane>

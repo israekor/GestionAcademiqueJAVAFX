@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.gestionformation.gestionacademique.controller.CoursController">
+    <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <TableView fx:id="tableCours" prefWidth="500.0" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="colCode" text="Code" prefWidth="150.0" />
+                <TableColumn fx:id="colIntitule" text="Intitulé" prefWidth="270.0" />
+            </columns>
+        </TableView>
+        <VBox spacing="15.0" prefWidth="300.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <Label text="Code :" styleClass="label" />
+            <TextField fx:id="tfCode" prefWidth="250.0" styleClass="text-field" />
+            <Label text="Intitulé :" styleClass="label" />
+            <TextField fx:id="tfIntitule" prefWidth="250.0" styleClass="text-field" />
+            <HBox spacing="15.0">
+                <Button text="Ajouter" onAction="#btnAjouter" styleClass="button" />
+                <Button text="Modifier" onAction="#btnModifier" styleClass="button" />
+                <Button text="Supprimer" onAction="#btnSupprimer" styleClass="button" />
+            </HBox>
+        </VBox>
+    </HBox>
+</AnchorPane>
